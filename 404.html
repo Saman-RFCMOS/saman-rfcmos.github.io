@@ -223,6 +223,7 @@
       const fullUrl = window.location.href;
       document.getElementById('requested-path').textContent = fullUrl;
       const privateRepos = ['tutorial'];
+      const privateRepos = ['Pyp'];
       const firstSegment = path.split('/').filter(Boolean)[0]?.toLowerCase() || '';
 
       if (!privateRepos.includes(firstSegment)) {
