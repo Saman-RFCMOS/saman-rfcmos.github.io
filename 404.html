@@ -40,7 +40,6 @@
       position: relative;
     }
 
-    /* Ambient background glow */
     .glow-orb {
       position: absolute;
       width: 480px;
@@ -184,7 +183,6 @@
 
   <main class="card">
     <div class="icon-wrapper" id="status-icon">
-      <!-- Lock Icon -->
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -199,16 +197,15 @@
       You are currently outside the authorized workspace for this project. If you need help or would like to request access to this repository, please reach out directly.
     </p>
 
-    <div class="path-box" id="requested-path">https://saman-rfcmos.github.io/Tutorial/</div>
+    <div class="path-box" id="requested-path"></div>
 
     <div class="actions">
-      
-      <a href="mailto:saman.mokhtabad@gmail.com?subject=Access%20Request%3A%20Tutorial%20Repository&body=Hi%20Saman%2C%0A%0AI%20tried%20visiting%20your%20Tutorial%20repository%20and%20would%20like%20to%20request%20access%20or%20get%20some%20help." class="btn btn-primary" id="contact-btn">
+      <a href="mailto:saman.mokhtabad@gmail.com" class="btn btn-primary" id="contact-btn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
           <polyline points="22,6 12,13 2,6"></polyline>
         </svg>
-        Contact Me for Access
+        <span id="contact-btn-text">Contact Me for Access</span>
       </a>
 
       <a href="https://github.com/Saman-RFCMOS" class="btn btn-secondary">
@@ -217,16 +214,32 @@
     </div>
   </main>
 
-   <script>
+  <script>
     (function () {
       const path = window.location.pathname;
       const fullUrl = window.location.href;
-      document.getElementById('requested-path').textContent = fullUrl;
-      const privateRepos = ['tutorial'];
-      const privateRepos = ['Pyp'];
-      const firstSegment = path.split('/').filter(Boolean)[0]?.toLowerCase() || '';
+      const email = "saman.mokhtabad@gmail.com";
 
-      if (!privateRepos.includes(firstSegment)) {
+      document.getElementById('requested-path').textContent = fullUrl;
+
+      // Add all private repository names here in lowercase
+      const privateRepos = ['tutorial', 'pyp'];
+
+      // Get the first folder name from the URL (preserving original casing)
+      const rawRepoName = path.split('/').filter(Boolean)[0] || '';
+      const repoKey = rawRepoName.toLowerCase();
+
+      const contactBtn = document.getElementById('contact-btn');
+      const contactBtnText = document.getElementById('contact-btn-text');
+
+      if (privateRepos.includes(repoKey)) {
+        // Dynamically build email subject & body with the visited repo name
+        const subject = encodeURIComponent(`Access Request: ${rawRepoName} Repository`);
+        const body = encodeURIComponent(
+          `Hi Saman,\n\nI tried visiting your "${rawRepoName}" repository (${fullUrl}) and would like to request access or get some help.`
+        );
+        contactBtn.href = `mailto:${email}?subject=${subject}&body=${body}`;
+      } else {
         // Show standard 404 for non-private repos or typos
         document.title = "404 | Page Not Found";
         document.getElementById('status-badge').textContent = "404 • Not Found";
@@ -236,9 +249,15 @@
         document.getElementById('page-title').textContent = "Page Not Found";
         document.getElementById('page-description').textContent =
           "The page or repository path you entered doesn't exist or hasn't been published yet.";
+
+        const subject = encodeURIComponent("Broken Link / Help Request");
+        const body = encodeURIComponent(
+          `Hi Saman,\n\nI encountered a 404 page when trying to visit: ${fullUrl}`
+        );
+        contactBtn.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        contactBtnText.textContent = "Contact Me";
       }
     })();
   </script>
-
 </body>
 </html>
