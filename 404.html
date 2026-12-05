@@ -217,24 +217,31 @@
     </div>
   </main>
 
-  <script>
+   <script>
     (function () {
       const path = window.location.pathname;
       const fullUrl = window.location.href;
       document.getElementById('requested-path').textContent = fullUrl;
 
-      // Check if the user is trying to access /Tutorial (case-insensitive)
-      const isTutorialRepo = /^\/tutorial(\/|$)/i.test(path);
+      // List all your private repository names here (lowercase)
+      const privateRepos = ['tutorial'];
 
-      if (!isTutorialRepo) {
-        // Fallback for general 404s on saman-rfcmos.github.io
+      // Extract the first folder segment after saman-rfcmos.github.io/
+      const firstSegment = path.split('/').filter(Boolean)[0]?.toLowerCase() || '';
+
+      if (!privateRepos.includes(firstSegment)) {
+        // Show standard 404 for non-private repos or typos
         document.title = "404 | Page Not Found";
         document.getElementById('status-badge').textContent = "404 • Not Found";
+        document.getElementById('status-badge').style.background = "rgba(239, 68, 68, 0.15)";
+        document.getElementById('status-badge').style.color = "#f87171";
+        document.getElementById('status-badge').style.borderColor = "rgba(239, 68, 68, 0.3)";
         document.getElementById('page-title').textContent = "Page Not Found";
         document.getElementById('page-description').textContent =
-          "The page you are looking for doesn't exist or has been moved. Feel free to contact me if you need assistance.";
+          "The page or repository path you entered doesn't exist or hasn't been published yet.";
       }
     })();
   </script>
+
 </body>
 </html>
